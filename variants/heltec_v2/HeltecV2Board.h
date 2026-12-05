@@ -10,6 +10,10 @@
 class HeltecV2Board : public ESP32Board {
 public:
   void begin() {
+    // Heltec V2: Vext (GPIO21) gates power to the OLED; LOW = on
+    pinMode(21, OUTPUT);
+    digitalWrite(21, LOW);
+    delay(50);
     ESP32Board::begin();
 
     esp_reset_reason_t reason = esp_reset_reason();
